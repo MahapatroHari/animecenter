@@ -5,7 +5,7 @@ import "./globals.css";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
-  title: "Anime Center",
+  title: "Anime Centre",
   description: "Live Headless Data Consumption Engine via Next.js",
 };
 
@@ -22,7 +22,7 @@ export default function RootLayout({
             <div className={styles.headerContent}>
               {}
               <Link href="/" className={styles.headerLink}>
-                <h1>Anime Center</h1>
+                <h1>Anime Centre</h1>
               </Link>
             </div>
           </header>
