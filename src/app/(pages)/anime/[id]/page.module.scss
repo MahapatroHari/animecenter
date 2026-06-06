@@ -1,0 +1,197 @@
+
+
+
+.detailContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detailHeader {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  padding-bottom: 0.5rem;
+}
+
+.backLink {
+  display: inline-block;
+  font-size: 0.875rem;
+  color: #9ca3af;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  background-color: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+
+  &:hover {
+    color: #ffffff;
+    border-color: #30363d;
+    background-color: #21262d;
+  }
+}
+
+.contentGrid {
+  display: flex;
+  flex-direction: column; 
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.posterSection {
+  width: 100%;
+  display: flex;
+  justify-content: center; 
+}
+
+.posterImg {
+  width: 100%;
+  max-width: 280px; 
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #21262d;
+  object-fit: cover;
+}
+
+.infoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.animeTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.subTitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #9ca3af;
+  margin-top: -0.5rem;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.scoreBadge {
+  background-color: rgba(255, 215, 0, 0.15);
+  color: #ffd700;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.typeBadge,
+.statusBadge {
+  background-color: #161b22;
+  border: 1px solid #21262d;
+  color: #c9d1d9;
+  font-size: 0.8125rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.specsTable {
+  background-color: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.specItem {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+
+  strong {
+    color: #9ca3af;
+  }
+
+  span {
+    color: #ffffff;
+    font-weight: 500;
+  }
+}
+
+.synopsisBlock {
+  border-top: 1px solid #1f293d;
+  padding-top: 1rem;
+
+  h3 {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: #8b949e;
+    line-height: 1.6;
+  }
+}
+
+.genreRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.genreTag {
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  color: #c9d1d9;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+
+@media (min-width: 768px) {
+  .detailContainer {
+    padding: 2.5rem 2rem;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto; 
+  }
+
+  .detailHeader {
+    padding-bottom: 1.5rem;
+  }
+
+  .contentGrid {
+    flex-direction: row; 
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+
+  .posterSection {
+    width: 300px; 
+    flex-shrink: 0;
+  }
+
+  .posterImg {
+    max-width: 100%;
+  }
+
+  .animeTitle {
+    font-size: 2.5rem;
+  }
+}

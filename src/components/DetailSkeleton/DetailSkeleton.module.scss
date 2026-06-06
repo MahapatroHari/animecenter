@@ -1,0 +1,141 @@
+
+
+
+.shimmerEffect {
+  background: linear-gradient(
+    90deg,
+    #161b22 25%,
+    #21262d 50%,
+    #161b22 75%
+  );
+  background-size: 200% 100%;
+  animation: loadingShimmer 1.5s infinite linear;
+}
+
+@keyframes loadingShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+
+.detailContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detailHeader {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  padding-bottom: 0.5rem;
+}
+
+.backButtonPlaceholder {
+  @extend .shimmerEffect;
+  width: 140px;
+  height: 2.2rem;
+  border-radius: 6px;
+}
+
+.contentGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.posterSection {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.posterPlaceholder {
+  @extend .shimmerEffect;
+  width: 100%;
+  max-width: 280px;
+  height: 400px; 
+  border-radius: 8px;
+}
+
+.infoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.titlePlaceholder {
+  @extend .shimmerEffect;
+  width: 80%;
+  height: 2rem;
+  border-radius: 6px;
+}
+
+.subTitlePlaceholder {
+  @extend .shimmerEffect;
+  width: 50%;
+  height: 1.2rem;
+  border-radius: 4px;
+}
+
+.metaRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.badgePlaceholder {
+  @extend .shimmerEffect;
+  width: 60px;
+  height: 1.5rem;
+  border-radius: 4px;
+}
+
+.specsPlaceholder {
+  @extend .shimmerEffect;
+  width: 100%;
+  height: 4.5rem;
+  border-radius: 6px;
+}
+
+.synopsisPlaceholder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border-top: 1px solid #1f293d;
+  padding-top: 1rem;
+
+  .line {
+    @extend .shimmerEffect;
+    height: 0.875rem;
+    border-radius: 4px;
+    width: 100%;
+
+    &:nth-child(2) { width: 95%; }
+    &:nth-child(3) { width: 75%; }
+  }
+}
+
+
+@media (min-width: 768px) {
+  .contentGrid {
+    flex-direction: row;
+    gap: 2.5rem;
+    align-items: flex-start;
+  }
+
+  .posterSection {
+    width: 300px;
+    flex-shrink: 0;
+  }
+
+  .posterPlaceholder {
+    max-width: 100%;
+  }
+}

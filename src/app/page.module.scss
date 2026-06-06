@@ -1,0 +1,73 @@
+
+
+
+.dashboardContainer {
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  background-color: #0f1115;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center; 
+}
+
+.mainHeader {
+  width: 100%;
+  border-bottom: 1px solid #1f293d;
+  padding-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+
+  .headerContent {
+    text-align: center;
+
+    
+    .headerLink {
+      color: inherit;
+      text-decoration: none;
+      display: inline-block;
+
+      h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 0;
+        cursor: pointer;
+
+        &:hover {
+          color: #58a6ff; 
+        }
+      }
+    }
+  }
+}
+
+.workspaceLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  align-items: center; 
+}
+
+
+@media (min-width: 768px) {
+  .dashboardContainer {
+    padding: 2.5rem 2rem;
+    gap: 2rem;
+  }
+
+  .mainHeader {
+    padding-bottom: 1.5rem;
+
+    .headerContent {
+      h1 {
+        font-size: 2.75rem;
+      }
+    }
+  }
+
+  .workspaceLayout {
+    gap: 2rem;
+  }
+}
