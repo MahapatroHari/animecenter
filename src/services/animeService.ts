@@ -3,11 +3,11 @@ import { JikanApiResponse } from '@/types/media';
 
 export async function fetchAnimeData(searchQuery: string = ''): Promise<JikanApiResponse> {
   const baseUrl = 'https://api.jikan.moe/v4/anime';
-  
-  
-  const targetUrl = searchQuery 
-    ? `${baseUrl}?q=${encodeURIComponent(searchQuery)}&limit=12` 
-    : `${baseUrl}?q=top&limit=12`;
+
+
+  const targetUrl = searchQuery
+    ? `${baseUrl}?q=${encodeURIComponent(searchQuery)}&limit=20`
+    : `${baseUrl}?order_by=favorites&sort=desc&limit=20`;
 
   const res = await fetch(targetUrl, {
     next: { revalidate: 3600 } // Cache data on the Next.js server for 1 hour to prevent API rate limits
