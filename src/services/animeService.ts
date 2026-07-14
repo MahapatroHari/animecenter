@@ -1,41 +1,91 @@
 
 import { JikanApiResponse } from '@/types/media';
 
-export async function fetchAnimeData(searchQuery: string = ''): Promise<JikanApiResponse> {
-  const baseUrl = 'https://api.jikan.moe/v4/anime';
+const JIKAN_BASE_URL = 'https://api.jikan.moe/v4/anime';
+const JIKAN_TOP_ANIME_URL = 'https://api.jikan.moe/v4/top/anime';
+const DEFAULT_REVALIDATE = 3600;
+const MAX_RETRIES = 2;
 
+const EMPTY_JIKAN_RESPONSE: JikanApiResponse = {
+  data: [],
+  pagination: {
+    last_visible_page: 0,
+    has_next_page: false
+  }
+};
 
-  const targetUrl = searchQuery
-    ? `${baseUrl}?q=${encodeURIComponent(searchQuery)}&limit=20`
-    : `${baseUrl}?order_by=favorites&sort=desc&limit=20`;
+async function fetchJsonWithRetry<T>(url: string, init?: RequestInit, retries = MAX_RETRIES): Promise<T> {
+  let lastError: Error | null = null;
 
-  const res = await fetch(targetUrl, {
-    next: { revalidate: 3600 } // Cache data on the Next.js server for 1 hour to prevent API rate limits
-  });
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      const res = await fetch(url, init);
 
-  if (!res.ok) {
-    throw new Error('Failed to fetch data from Jikan third-party API payload');
+      if (res.ok) {
+        return res.json();
+      }
+
+      if (res.status === 404) {
+        throw new Error('Requested media record not found inside the API index');
+      }
+
+      if (res.status >= 500 && attempt < retries) {
+        lastError = new Error(`Jikan returned ${res.status}`);
+        continue;
+      }
+
+      throw new Error('Failed to fetch data from Jikan third-party API payload');
+    } catch (error) {
+      if (error instanceof Error && error.message === 'Requested media record not found inside the API index') {
+        throw error;
+      }
+
+      lastError = error instanceof Error ? error : new Error('Failed to fetch data from Jikan third-party API payload');
+
+      if (attempt < retries) {
+        await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+        continue;
+      }
+
+      throw lastError;
+    }
   }
 
-  return res.json();
+  throw lastError ?? new Error('Failed to fetch data from Jikan third-party API payload');
 }
 
-// Add this function at the bottom of src/services/animeService.ts
+export async function fetchAnimeData(searchQuery: string = ''): Promise<JikanApiResponse> {
+  const targetUrl = searchQuery
+    ? `${JIKAN_BASE_URL}?q=${encodeURIComponent(searchQuery)}&limit=20`
+    : `${JIKAN_BASE_URL}?order_by=favorites&sort=desc&limit=20`;
 
-// Fetch complete detail payloads for a single specific media asset ID
-export async function fetchAnimeById(id: string): Promise<{ data: any }> {
-  const url = `https://api.jikan.moe/v4/anime/${id}`;
-
-  const res = await fetch(url, {
-    next: { revalidate: 3600 } // Cache results on the server for 1 hour to protect performance limits
-  });
-
-  if (!res.ok) {
-    if (res.status === 404) {
-      throw new Error('Requested media record not found inside the API index');
+  try {
+    return await fetchJsonWithRetry<JikanApiResponse>(targetUrl, {
+      next: { revalidate: DEFAULT_REVALIDATE }
+    });
+  } catch (error) {
+    if (!searchQuery) {
+      try {
+        return await fetchJsonWithRetry<JikanApiResponse>(JIKAN_TOP_ANIME_URL, {
+          next: { revalidate: DEFAULT_REVALIDATE }
+        });
+      } catch {
+        return EMPTY_JIKAN_RESPONSE;
+      }
     }
-    throw new Error('Network failure parsing single resource data packet');
-  }
 
-  return res.json();
+    if (error instanceof Error && error.message === 'Requested media record not found inside the API index') {
+      throw error;
+    }
+
+    return EMPTY_JIKAN_RESPONSE;
+  }
+}
+
+export async function fetchAnimeById(id: string): Promise<{ data: any }> {
+  const url = `${JIKAN_BASE_URL}/${id}`;
+
+  return fetchJsonWithRetry<{ data: any }>(url, {
+    next: { revalidate: DEFAULT_REVALIDATE }
+  });
 }
